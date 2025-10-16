@@ -2,7 +2,7 @@
   <div class="entity">
     <div class="entity__main">
       <div class="entity__name">{{ event.name }}</div>
-      <div class="entity__datetime">{{ event.datetime }}</div>
+      <div class="entity__datetime">{{ humanDatetime }}</div>
     </div>
 
     <div class="entity__actions">
@@ -12,8 +12,13 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import type { EntityNS } from './types.ts';
-defineProps<EntityNS.Props>();
+import { formatDateTimeHuman } from '../../utils/formate-date.ts';
+
+const props = defineProps<EntityNS.Props>();
+
+const humanDatetime = computed(() => formatDateTimeHuman(props.event.datetime));
 </script>
 
 <style scoped>

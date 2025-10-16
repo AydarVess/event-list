@@ -10,14 +10,14 @@
     <div class="event-form__row">
       <label>
         Дата
-        <input v-model="model.date" type="date" required />
+        <input v-model="model.date" type="date" required class="event-form__row-date" />
       </label>
     </div>
 
     <div class="event-form__row">
       <label>
         Время
-        <input v-model="model.time" type="time" required />
+        <input v-model="model.time" type="time" required class="event-form__row-time" />
       </label>
     </div>
 
@@ -57,13 +57,21 @@ function onSubmit() {
 
 <style scoped>
 .event-form {
+  --label-col: 140px;
   display: grid;
   gap: 12px;
 }
 
-.event-form__row {
+.event-form__row > label {
   display: grid;
-  gap: 12px;
+  grid-template-columns: var(--label-col) 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.event-form__row-date,
+.event-form__row-time {
+  height: 16px;
 }
 
 .event-form input {
@@ -85,8 +93,9 @@ function onSubmit() {
   color: white;
 }
 
-.event-form__button--ghost {
+.event-form button.event-form__button--ghost {
   background: transparent;
   color: #111827;
+  border-color: #111827;
 }
 </style>

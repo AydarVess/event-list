@@ -10,11 +10,11 @@
 
       <label class="event-list__inline">
         От
-        <input type="date" v-model="dateFromInput" />
+        <input type="date" v-model="dateFromInput" class="event-list__inline-date" />
       </label>
       <label class="event-list__inline">
         До
-        <input type="date" v-model="dateToInput" />
+        <input type="date" v-model="dateToInput" class="event-list__inline-date" />
       </label>
 
       <select v-model="sort">
@@ -150,6 +150,10 @@ watch(dateToInput, (v) => {
   gap: 4px;
   font-size: 12px;
   color: #374151;
+}
+
+.event-list__inline-date {
+  height: 20px;
 }
 
 .event-list__toolbar select,
